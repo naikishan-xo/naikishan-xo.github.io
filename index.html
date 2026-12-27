@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="obsidian">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kishan Naik — Links</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & THEME VARIABLES
+       ========================================================================== */
+    :root {
+      /* Daylight Theme — Warm Alabaster & Cobalt Ink Glass */
+      --bg-fallback: radial-gradient(circle at 50% 38%, #f4f6fa 0%, #eaeef5 58%, #dfe5f0 100%);
+      --ink-primary: #0f1422;
+      --ink-secondary: rgba(15, 20, 34, 0.58);
+      --ink-tertiary: rgba(15, 20, 34, 0.38);
+      --glass-bg: rgba(255, 255, 255, 0.52);
+      --glass-bg-hover: rgba(255, 255, 255, 0.76);
+      --glass-border: rgba(18, 45, 110, 0.1);
+      --glass-border-hover: rgba(26, 78, 216, 0.24);
+      --glass-shadow: 0 8px 30px rgba(12, 24, 58, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      --glass-shadow-hover: 0 12px 34px rgba(18, 56, 155, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      --badge-bg: rgba(20, 62, 168, 0.075);
+      --avatar-bg: linear-gradient(135deg, #0d1b3e 0%, #1c4ed8 100%);
+      --avatar-ink: #f4f8ff;
+      --toast-bg: rgba(12, 18, 36, 0.92);
+      --toast-ink: #f4f8ff;
+    }
+
+    html[data-theme="obsidian"] {
+      /* Midnight Abyss Theme (Default) — Deep Cosmic Void & Sapphire Frosted Glass */
+      --bg-fallback: radial-gradient(circle at 50% 42%, #040a1e 0%, #02040c 58%, #000104 100%);
+      --ink-primary: #f2f6ff;
+      --ink-secondary: rgba(214, 228, 255, 0.6);
+      --ink-tertiary: rgba(190, 212, 255, 0.38);
+      --glass-bg: rgba(7, 13, 28, 0.44);
+      --glass-bg-hover: rgba(14, 24, 50, 0.64);
+      --glass-border: rgba(110, 172, 255, 0.14);
+      --glass-border-hover: rgba(130, 194, 255, 0.3);
+      --glass-shadow: 0 10px 36px rgba(0, 3, 14, 0.55), inset 0 1px 0 rgba(165, 208, 255, 0.12);
+      --glass-shadow-hover: 0 16px 42px rgba(8, 36, 118, 0.42), inset 0 1px 0 rgba(180, 220, 255, 0.22);
+      --badge-bg: rgba(66, 138, 255, 0.13);
+      --avatar-bg: linear-gradient(135deg, #1b5cff 0%, #58b4ff 100%);
+      --avatar-ink: #030816;
+      --toast-bg: rgba(235, 244, 255, 0.96);
+      --toast-ink: #040916;
+    }
+
+    /* ==========================================================================
+       RESET & BASE LAYOUT
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink-primary);
+      background: var(--bg-fallback);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: color 300ms ease;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    /* ==========================================================================
+       FULLSCREEN WEBGL CANVAS & FINE FILM GRAIN
+       ========================================================================== */
+    #singularity-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 0;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    #singularity-canvas:active {
+      cursor: grabbing;
+    }
+
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.025;
+      background-image: radial-gradient(rgba(140, 180, 255, 0.35) 1px, transparent 0);
+      background-size: 3px 3px;
+    }
+
+    /* ==========================================================================
+       TOP-RIGHT MICRO CONTROLS
+       ========================================================================== */
+    .top-controls {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .micro-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(20px) saturate(150%);
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
+      color: var(--ink-primary);
+      cursor: pointer;
+      outline: none;
+      transition: background 180ms ease-out, border-color 180ms ease-out, transform 180ms ease-out, color 300ms ease;
+    }
+
+    .micro-btn:hover {
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-hover);
+      transform: translateY(-1px);
+    }
+
+    .micro-btn:active {
+      transform: translateY(0) scale(0.95);
+    }
+
+    .micro-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ==========================================================================
+       MAIN MINIMAL PORTFOLIO CONTAINER
+       ========================================================================== */
+    .portfolio-shell {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0 18px 34px;
+      pointer-events: none;
+      transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.ui-hidden .portfolio-shell {
+      opacity: 0;
+      transform: translateY(16px) scale(0.985);
+      pointer-events: none;
+    }
+
+    .content-column {
+      width: 100%;
+      max-width: 380px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: clamp(220px, 38vh, 360px);
+      pointer-events: auto;
+    }
+
+    /* ==========================================================================
+       ULTRA-TRANSLUCENT FROSTED GLASS SYSTEM
+       ========================================================================== */
+    .glass-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(20px) saturate(150%);
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
+      border-radius: 20px;
+      transition:
+        background 180ms ease-out,
+        border-color 180ms ease-out,
+        transform 180ms ease-out,
+        box-shadow 180ms ease-out;
+    }
+
+    a.glass-card,
+    button.glass-card {
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    a.glass-card:hover,
+    button.glass-card:hover {
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-hover);
+      box-shadow: var(--glass-shadow-hover);
+      transform: translateY(-2px);
+    }
+
+    a.glass-card:active,
+    button.glass-card:active {
+      transform: translateY(0) scale(0.985);
+    }
+
+    /* ==========================================================================
+       MINIMAL PROFILE HEADER
+       ========================================================================== */
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 13px 16px;
+    }
+
+    .avatar-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--avatar-bg);
+      color: var(--avatar-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+    }
+
+    .avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .profile-meta {
+      min-width: 0;
+    }
+
+    .profile-name {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+      line-height: 1.25;
+    }
+
+    .profile-subtitle {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       CLEAN 2x2 SOCIAL GRID
+       ========================================================================== */
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .social-tile {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 15px 16px;
+      min-height: 104px;
+    }
+
+    .tile-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .icon-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--badge-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-primary);
+      flex-shrink: 0;
+    }
+
+    .icon-box svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+    }
+
+    .icon-box svg.stroke-icon {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .arrow-icon {
+      width: 15px;
+      height: 15px;
+      color: var(--ink-tertiary);
+      transition: transform 180ms ease-out, color 180ms ease-out;
+      flex-shrink: 0;
+    }
+
+    a.glass-card:hover .arrow-icon {
+      color: var(--ink-primary);
+      transform: translate(2px, -2px);
+    }
+
+    .tile-bottom {
+      margin-top: 14px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+    }
+
+    .card-handle {
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ==========================================================================
+       COMPACT EMAIL COPY PILL
+       ========================================================================== */
+    .email-pill {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      height: 46px;
+      border-radius: 999px;
+      font-family: inherit;
+      color: var(--ink-primary);
+    }
+
+    .email-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .email-pill svg {
+      width: 15px;
+      height: 15px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .email-text {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .copy-indicator {
+      color: var(--ink-tertiary);
+      transition: color 180ms ease-out;
+    }
+
+    .email-pill:hover .copy-indicator {
+      color: var(--ink-primary);
+    }
+
+    /* ==========================================================================
+       FLOATING TOAST NOTIFICATION
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translate(-50%, 16px);
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--toast-bg);
+      color: var(--toast-ink);
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .toast svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE TUNING
+       ========================================================================== */
+    @media (max-width: 400px) {
+      .top-controls {
+        top: 14px;
+        right: 14px;
+      }
+      .portfolio-shell {
+        padding: 0 14px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fullscreen WebGL 3D Curl-Noise Particle Nebula Canvas -->
+  <canvas id="singularity-canvas" aria-label="Interactive 3D Blue Particle Nebula"></canvas>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Top-Right Micro Controls Only -->
+  <div class="top-controls">
+    <button id="theme-toggle" class="micro-btn" type="button" aria-label="Switch lighting mode" title="Toggle Midnight / Daylight">
+      <svg id="theme-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+      </svg>
+    </button>
+
+    <button id="hide-ui-btn" class="micro-btn" type="button" aria-label="Toggle UI visibility" title="Hide UI">
+      <svg id="eye-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
+        <circle cx="12" cy="12" r="3"></circle>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Super-Clean Minimal Link-in-Bio Interface -->
+  <main class="portfolio-shell">
+    <div class="content-column">
+
+      <!-- Minimal Profile Header -->
+      <section class="glass-card profile-header" aria-label="Profile">
+        <div id="profile-avatar" class="avatar-circle" aria-hidden="true">KN</div>
+        <div class="profile-meta">
+          <h1 id="profile-name" class="profile-name">Kishan Naik</h1>
+          <p id="profile-subtitle" class="profile-subtitle mono">@_Ksn_Nk</p>
+        </div>
+      </section>
+
+      <!-- Clean 2x2 Frosted-Glass Social Grid -->
+      <div class="social-grid">
+
+        <!-- X -->
+        <a id="link-x" href="https://x.com/_Ksn_Nk" target="_blank" rel="noopener noreferrer" class="glass-card social-tile" aria-label="X profile @_Ksn_Nk">
+          <div class="tile-top">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+            </div>
+            <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7M7 7h10v10"/>
+            </svg>
+          </div>
+          <div class="tile-bottom">
+            <div class="card-title">X</div>
+            <div id="handle-x" class="card-handle mono">@_Ksn_Nk</div>
+          </div>
+        </a>
+
+        <!-- Instagram -->
+        <a id="link-instagram" href="https://instagram.com/kishan_na1k" target="_blank" rel="noopener noreferrer" class="glass-card social-tile" aria-label="Instagram profile kishan_na1k">
+          <div class="tile-top">
+            <div class="icon-box" aria-hidden="true">
+              <svg class="stroke-icon" viewBox="0 0 24 24">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+              </svg>
+            </div>
+            <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7M7 7h10v10"/>
+            </svg>
+          </div>
+          <div class="tile-bottom">
+            <div class="card-title">Instagram</div>
+            <div id="handle-instagram" class="card-handle mono">@kishan_na1k</div>
+          </div>
+        </a>
+
+        <!-- Telegram -->
+        <a id="link-telegram" href="https://t.me/kishan_na1k" target="_blank" rel="noopener noreferrer" class="glass-card social-tile" aria-label="Telegram profile kishan_na1k">
+          <div class="tile-top">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M21.93 3.24a1.2 1.2 0 0 0-1.26-.18L2.68 10.6a1.15 1.15 0 0 0 .08 2.15l4.42 1.48 1.68 5.25a1.1 1.1 0 0 0 1.83.46l2.53-2.46 4.52 3.32a1.2 1.2 0 0 0 1.88-.71l2.74-15.65a1.2 1.2 0 0 0-.43-1.2Zm-4.3 4.21-7.4 6.69-.3 3.25-1.15-3.6 8.85-6.34Z"/>
+              </svg>
+            </div>
+            <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7M7 7h10v10"/>
+            </svg>
+          </div>
+          <div class="tile-bottom">
+            <div class="card-title">Telegram</div>
+            <div id="handle-telegram" class="card-handle mono">@kishan_na1k</div>
+          </div>
+        </a>
+
+        <!-- GitHub -->
+        <a id="link-github" href="https://github.com/naikishan-xo" target="_blank" rel="noopener noreferrer" class="glass-card social-tile" aria-label="GitHub profile naikishan-xo">
+          <div class="tile-top">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+              </svg>
+            </div>
+            <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7M7 7h10v10"/>
+            </svg>
+          </div>
+          <div class="tile-bottom">
+            <div class="card-title">GitHub</div>
+            <div id="handle-github" class="card-handle mono">naikishan-xo</div>
+          </div>
+        </a>
+
+      </div>
+
+      <!-- Compact One-Click Email Copy Pill -->
+      <button id="email-copy-btn" type="button" class="glass-card email-pill" aria-label="Copy email address kishannaik6541@gmail.com">
+        <span class="email-left">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+          <span id="email-display" class="email-text mono">kishannaik6541@gmail.com</span>
+        </span>
+        <svg class="copy-indicator" viewBox="0 0 24 24" aria-hidden="true">
+          <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+        </svg>
+      </button>
+
+    </div>
+  </main>
+
+  <!-- Floating Toast Feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toast-message">Copied to clipboard</span>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ========================================================================
+         1. PROFILE CONFIGURATION (Single place to edit links & details)
+         ======================================================================== */
+      const PROFILE_CONFIG = {
+        name: 'Kishan Naik',
+        initials: 'KN',
+        subtitle: '@_Ksn_Nk',
+        avatarUrl: '', // Optional: paste an image URL here to replace initials
+        email: 'kishannaik6541@gmail.com',
+        links: {
+          x: {
+            url: 'https://x.com/_Ksn_Nk',
+            handle: '@_Ksn_Nk'
+          },
+          instagram: {
+            url: 'https://instagram.com/kishan_na1k',
+            handle: '@kishan_na1k'
+          },
+          telegram: {
+            url: 'https://t.me/kishan_na1k',
+            handle: '@kishan_na1k'
+          },
+          github: {
+            url: 'https://github.com/naikishan-xo',
+            handle: 'naikishan-xo'
+          }
+        }
+      };
+
+      /* ========================================================================
+         2. HYDRATE PROFILE & SOCIAL LINKS FROM CONFIG
+         ======================================================================== */
+      function hydrateProfile() {
+        const nameEl = document.getElementById('profile-name');
+        const subtitleEl = document.getElementById('profile-subtitle');
+        const avatarEl = document.getElementById('profile-avatar');
+        const emailDisplayEl = document.getElementById('email-display');
+        const emailBtnEl = document.getElementById('email-copy-btn');
+
+        if (nameEl) nameEl.textContent = PROFILE_CONFIG.name;
+        if (subtitleEl) subtitleEl.textContent = PROFILE_CONFIG.subtitle;
+        if (emailDisplayEl) emailDisplayEl.textContent = PROFILE_CONFIG.email;
+        if (emailBtnEl) emailBtnEl.setAttribute('aria-label', 'Copy email address ' + PROFILE_CONFIG.email);
+
+        if (avatarEl) {
+          if (PROFILE_CONFIG.avatarUrl) {
+            const img = document.createElement('img');
+            img.src = PROFILE_CONFIG.avatarUrl;
+            img.alt = PROFILE_CONFIG.name;
+            img.onerror = function () {
+              avatarEl.textContent = PROFILE_CONFIG.initials;
+            };
+            avatarEl.textContent = '';
+            avatarEl.appendChild(img);
+          } else {
+            avatarEl.textContent = PROFILE_CONFIG.initials;
+          }
+        }
+
+        const platforms = ['x', 'instagram', 'telegram', 'github'];
+        platforms.forEach((key) => {
+          const item = PROFILE_CONFIG.links[key];
+          if (!item) return;
+          const linkEl = document.getElementById('link-' + key);
+          const handleEl = document.getElementById('handle-' + key);
+          if (linkEl) linkEl.href = item.url;
+          if (handleEl) handleEl.textContent = item.handle;
+        });
+      }
+
+      /* ========================================================================
+         3. ONE-CLICK EMAIL COPY & TOAST NOTIFICATION
+         ======================================================================== */
+      let toastTimer = null;
+
+      function showToast(message) {
+        const toastEl = document.getElementById('toast');
+        const toastMsgEl = document.getElementById('toast-message');
+        if (!toastEl || !toastMsgEl) return;
+
+        toastMsgEl.textContent = message;
+        toastEl.classList.add('visible');
+
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('visible');
+        }, 2200);
+      }
+
+      function copyToClipboard(text) {
+        try {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.top = '-9999px';
+          textarea.style.left = '-9999px';
+          document.body.appendChild(textarea);
+          textarea.select();
+          textarea.setSelectionRange(0, text.length);
+          const ok = document.execCommand('copy');
+          document.body.removeChild(textarea);
+          return ok;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      const emailCopyBtn = document.getElementById('email-copy-btn');
+      if (emailCopyBtn) {
+        emailCopyBtn.addEventListener('click', () => {
+          const copied = copyToClipboard(PROFILE_CONFIG.email);
+          showToast(copied ? 'Email copied to clipboard' : PROFILE_CONFIG.email);
+        });
+      }
+
+      /* ========================================================================
+         4. THEME TOGGLE (MIDNIGHT ABYSS <-> DAYLIGHT) & HIDE UI TOGGLE
+         ======================================================================== */
+      let targetThemeMix = 1.0; // 1.0 = Midnight Abyss (Default), 0.0 = Daylight
+      let currentThemeMix = 1.0;
+
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      const hideUiBtn = document.getElementById('hide-ui-btn');
+      const eyeIcon = document.getElementById('eye-icon');
+
+      const SUN_PATHS = '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>';
+      const MOON_PATHS = '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>';
+      const EYE_OPEN_PATHS = '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle>';
+      const EYE_OFF_PATHS = '<path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" x2="22" y1="2" y2="22"></line>';
+
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', () => {
+          const isObsidian = document.documentElement.getAttribute('data-theme') === 'obsidian';
+          if (isObsidian) {
+            document.documentElement.setAttribute('data-theme', 'daylight');
+            targetThemeMix = 0.0;
+            if (themeIcon) themeIcon.innerHTML = SUN_PATHS;
+          } else {
+            document.documentElement.setAttribute('data-theme', 'obsidian');
+            targetThemeMix = 1.0;
+            if (themeIcon) themeIcon.innerHTML = MOON_PATHS;
+          }
+        });
+      }
+
+      if (hideUiBtn) {
+        hideUiBtn.addEventListener('click', () => {
+          const hidden = document.body.classList.toggle('ui-hidden');
+          if (eyeIcon) eyeIcon.innerHTML = hidden ? EYE_OFF_PATHS : EYE_OPEN_PATHS;
+          hideUiBtn.title = hidden ? 'Show UI' : 'Hide UI';
+        });
+      }
+
+      /* ========================================================================
+         5. ULTRA-REALISTIC 3D WEBGL CURL-NOISE BLUE PARTICLE NEBULA ENGINE
+            - Pass 1: Banding-free cosmic atmospheric radial backdrop
+            - Pass 2: Volumetric smoky mist wisps driven by slow 3D curl advection
+            - Pass 3: 95,000 (desktop) / 42,000 (mobile) micro-dust particles seeded
+                      along twisted filament sheets with exact divergence-free 3D
+                      curl noise, 3D crest lighting, cinema lens bokeh, and
+                      slow-motion interactive 3D pointer turbulence.
+         ======================================================================== */
+      const canvas = document.getElementById('singularity-canvas');
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      let gl = null;
+      let bgProgram = null;
+      let particleProgram = null;
+      let quadBuffer = null;
+      let dustBuffer = null;
+      let mistBuffer = null;
+      let dustCount = 0;
+      let mistCount = 0;
+      let startTime = performance.now();
+      let animFrameId = null;
+
+      // Cached shader locations to avoid per-frame lookups
+      let bgLoc = {};
+      let ptLoc = {};
+
+      // Interactive cinema-damped orbital camera & pointer turbulence state
+      const cam = {
+        yaw: 0.0,
+        pitch: 0.04,
+        targetYaw: 0.0,
+        targetPitch: 0.04,
+        dragging: false,
+        lastX: 0,
+        lastY: 0,
+        pointerX: 0,
+        pointerY: 0,
+        smoothPointerX: 0,
+        smoothPointerY: 0,
+        pointerActive: 0,
+        targetPointerActive: 0
+      };
+
+      /* --- PASS 1: FULLSCREEN ATMOSPHERIC BACKDROP SHADERS --- */
+      const BG_VS = `
+        attribute vec2 aPos;
+        varying vec2 vUv;
+        void main() {
+          vUv = aPos * 0.5 + 0.5;
+          gl_Position = vec4(aPos, 0.0, 1.0);
+        }
+      `;
+
+      const BG_FS = `
+        precision highp float;
+        varying vec2 vUv;
+        uniform vec2 uResolution;
+        uniform float uTime;
+        uniform float uTheme;
+
+        // 8-bit micro-dither to eliminate dark gradient banding on OLED/high-contrast displays
+        float ditherNoise(vec2 p) {
+          return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
+        }
+
+        void main() {
+          vec2 p = (gl_FragCoord.xy - 0.5 * uResolution.xy) / min(uResolution.x, uResolution.y);
+          float dist = length(p - vec2(0.0, 0.06));
+
+          // Midnight Abyss: deep velvet black vignette with ultra-slow sapphire scatter
+          float coreGlow = exp(-dist * dist * 2.35);
+          float outerGlow = exp(-dist * dist * 0.72);
+          float vignette = smoothstep(1.35, 0.15, dist);
+          float breathe = 0.94 + 0.06 * sin(uTime * 0.14);
+
+          vec3 darkBg = vec3(0.0012, 0.0024, 0.0075) * vignette;
+          darkBg += vec3(0.006, 0.018, 0.058) * outerGlow;
+          darkBg += vec3(0.010, 0.032, 0.105) * coreGlow * breathe;
+
+          // Daylight Alabaster: crisp architectural paper studio gradient
+          vec3 lightBg = mix(vec3(0.955, 0.962, 0.978), vec3(0.875, 0.896, 0.935), clamp(dist * 0.85, 0.0, 1.0));
+
+          vec3 col = mix(lightBg, darkBg, uTheme);
+          col += ditherNoise(gl_FragCoord.xy) / 255.0;
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `;
+
+      /* --- PASS 2 & 3: 3D CURL-NOISE FLUID PARTICLE & VOLUMETRIC MIST SHADERS --- */
+      const PARTICLE_VS = `
+        precision highp float;
+
+        attribute vec3 aSeed;     // Filamentary 3D cloud & ribbon position
+        attribute vec4 aRand;     // x: size, y: phase, z: color tone, w: turbulence weight
+
+        uniform vec2 uResolution;
+        uniform float uTime;
+        uniform vec2 uCamAngles;
+        uniform vec2 uPointer;
+        uniform float uPointerActive;
+        uniform float uDpr;
+        uniform float uTheme;
+        uniform float uIsMist;    // 0.0 = crisp micro-dust, 1.0 = volumetric soft mist
+
+        varying float vAlpha;
+        varying float vEnergy;
+        varying float vTone;
+        varying float vBokeh;
+        varying float vMist;
+        varying float vDepthTint;
+
+        // Fast WebGL1 3D Simplex Noise with Exact Analytical Gradient (returns vec4(grad.xyz, val))
+        vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+        vec4 mod289(vec4 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+        vec4 permute(vec4 x) { return mod289(((x * 34.0) + 1.0) * x); }
+        vec4 taylorInvSqrt(vec4 r) { return 1.79284291400159 - 0.85373472095314 * r; }
+
+        vec4 snoiseGrad(vec3 v) {
+          const vec2 C = vec2(1.0 / 6.0, 1.0 / 3.0);
+          const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);
+
+          vec3 i  = floor(v + dot(v, C.yyy));
+          vec3 x0 = v - i + dot(i, C.xxx);
+
+          vec3 g = step(x0.yzx, x0.xyz);
+          vec3 l = 1.0 - g;
+          vec3 i1 = min(g.xyz, l.zxy);
+          vec3 i2 = max(g.xyz, l.zxy);
+
+          vec3 x1 = x0 - i1 + C.xxx;
+          vec3 x2 = x0 - i2 + C.yyy;
+          vec3 x3 = x0 - D.yyy;
+
+          i = mod289(i);
+          vec4 p = permute(permute(permute(
+                    i.z + vec4(0.0, i1.z, i2.z, 1.0))
+                  + i.y + vec4(0.0, i1.y, i2.y, 1.0))
+                  + i.x + vec4(0.0, i1.x, i2.x, 1.0));
+
+          float n_ = 0.142857142857;
+          vec3 ns = n_ * D.wyz - D.xzx;
+
+          vec4 j = p - 49.0 * floor(p * ns.z * ns.z);
+
+          vec4 x_ = floor(j * ns.z);
+          vec4 y_ = floor(j - 7.0 * x_);
+
+          vec4 x = x_ * ns.x + ns.yyyy;
+          vec4 y = y_ * ns.x + ns.yyyy;
+          vec4 h = 1.0 - abs(x) - abs(y);
+
+          vec4 b0 = vec4(x.xy, y.xy);
+          vec4 b1 = vec4(x.zw, y.zw);
+
+          vec4 s0 = floor(b0) * 2.0 + 1.0;
+          vec4 s1 = floor(b1) * 2.0 + 1.0;
+          vec4 sh = -step(h, vec4(0.0));
+
+          vec4 a0 = b0.xzyw + s0.xzyw * sh.xxyy;
+          vec4 a1 = b1.xzyw + s1.xzyw * sh.zzww;
+
+          vec3 p0 = vec3(a0.xy, h.x);
+          vec3 p1 = vec3(a0.zw, h.y);
+          vec3 p2 = vec3(a1.xy, h.z);
+          vec3 p3 = vec3(a1.zw, h.w);
+
+          vec4 norm = taylorInvSqrt(vec4(dot(p0, p0), dot(p1, p1), dot(p2, p2), dot(p3, p3)));
+          p0 *= norm.x;
+          p1 *= norm.y;
+          p2 *= norm.z;
+          p3 *= norm.w;
+
+          vec4 m = max(0.6 - vec4(dot(x0, x0), dot(x1, x1), dot(x2, x2), dot(x3, x3)), 0.0);
+          vec4 m2 = m * m;
+          vec4 m4 = m2 * m2;
+          vec4 pdotx = vec4(dot(p0, x0), dot(p1, x1), dot(p2, x2), dot(p3, x3));
+
+          vec4 temp = m2 * m * pdotx;
+          vec3 grad = -8.0 * (temp.x * x0 + temp.y * x1 + temp.z * x2 + temp.w * x3);
+          grad += m4.x * p0 + m4.y * p1 + m4.z * p2 + m4.w * p3;
+
+          return 42.0 * vec4(grad, dot(m4, pdotx));
+        }
+
+        // Exact Divergence-Free 3D Curl Velocity: v = grad(f) x grad(g)
+        vec3 curlVelocity(vec3 p, float t) {
+          vec4 n1 = snoiseGrad(p + vec3(0.0, t * 0.085, -t * 0.055));
+          vec4 n2 = snoiseGrad(p + vec3(19.3 + t * 0.048, -11.7, 27.1 + t * 0.068));
+          return cross(n1.xyz, n2.xyz);
+        }
+
+        mat2 rot2(float a) {
+          float c = cos(a);
+          float s = sin(a);
+          return mat2(c, -s, s, c);
+        }
+
+        void main() {
+          // Hypnotic slow-motion fluid clock (~4.5x slower than real-time turbulence)
+          float t = uTime * 0.125;
+          vec3 pos = aSeed;
+
+          // Ultra-slow organic global drift around the nebula axis
+          float swirlAngle = t * 0.045 + 0.08 * sin(t * 0.18 + pos.y * 0.42);
+          pos.xz = rot2(swirlAngle) * pos.xz;
+          pos.xy = rot2(sin(t * 0.09) * 0.075) * pos.xy;
+
+          // 3-step multi-scale fluid curl advection for intricate smoky veils & lacy eddies
+          float turb = aRand.w;
+          vec3 v1 = curlVelocity(pos * 0.46, t);
+          pos += v1 * (0.28 * turb);
+
+          vec3 v2 = curlVelocity(pos * 0.94 + vec3(4.2, -3.1, 2.7), t * 1.12);
+          pos += v2 * (0.155 * turb);
+
+          vec3 v3 = curlVelocity(pos * 1.85 + vec3(-6.4, 5.2, 8.1), t * 1.35);
+          pos += v3 * (0.062 * turb);
+
+          // Delicate slow-motion micro-suspension drift
+          float phase = aRand.y * 6.283185 + t * 0.34;
+          pos += vec3(sin(phase), cos(phase * 0.83), sin(phase * 1.17)) * 0.022;
+
+          // Directional 3D volumetric crest lighting + fluid shear energy
+          vec3 flowDir = normalize(v1 + v2 * 0.6 + vec3(0.0001));
+          vec3 keyLight = normalize(vec3(0.42, 0.65, 0.78));
+          float crestLight = 0.52 + 0.48 * max(0.0, dot(flowDir, keyLight));
+          float shear = clamp(length(v1) * 0.52 + length(v2) * 0.36 + length(v3) * 0.18, 0.0, 1.85);
+          float energy = shear * crestLight;
+
+          // Soft, fluid 3D interactive cursor turbulence wake
+          vec3 cursorPos = vec3(uPointer.x * 2.55, uPointer.y * 1.95 + 0.15, 0.25);
+          vec3 toCursor = pos - cursorPos;
+          float cDist = length(toCursor);
+          float wake = exp(-cDist * cDist * 1.25) * uPointerActive;
+          vec3 swirlAxis = normalize(cross(toCursor + vec3(0.001, 0.001, 0.0), vec3(0.0, 0.0, 1.0)) + vec3(0.0001));
+          pos += (normalize(toCursor + vec3(0.0001)) * 0.20 + swirlAxis * 0.16) * wake;
+          energy += wake * 0.45;
+
+          // Camera orbital transform (yaw + pitch)
+          float aspect = uResolution.x / max(uResolution.y, 1.0);
+          float camDist = mix(6.15, 5.15, clamp((aspect - 0.55) / 1.1, 0.0, 1.0));
+
+          vec3 viewPos = pos;
+          // Lift nebula slightly so rich filaments frame cleanly behind & above cards
+          viewPos.y += mix(0.28, 0.12, clamp((aspect - 0.55) / 1.1, 0.0, 1.0));
+
+          viewPos.xz = rot2(-uCamAngles.x) * viewPos.xz;
+          viewPos.yz = rot2(-uCamAngles.y) * viewPos.yz;
+
+          // Camera-space depth
+          float z = camDist - viewPos.z;
+          float safeZ = max(z, 0.35);
+
+          // Perspective projection
+          float fovScale = 1.68;
+          vec2 proj = (viewPos.xy * fovScale) / safeZ;
+          proj.x /= max(aspect, 0.1);
+
+          gl_Position = vec4(proj, clamp((safeZ - 0.5) / 16.0, 0.0, 1.0), 1.0);
+
+          // Cinema Optical Depth-of-Field (Circle of Confusion around focal plane)
+          float focalPlane = camDist - 0.12;
+          float coc = abs(safeZ - focalPlane);
+          float bokeh = clamp(coc * 0.44, 0.0, 1.0);
+          vDepthTint = clamp((safeZ - (camDist - 1.6)) / 3.2, 0.0, 1.0);
+
+          // Razor-sharp sub-pixel/micro-grain sizing with realistic bokeh expansion
+          float baseScale = uResolution.y * 0.00105;
+          float rawSize;
+          if (uIsMist > 0.5) {
+            rawSize = (54.0 + aRand.x * 74.0) * (4.8 / safeZ) * baseScale;
+            gl_PointSize = clamp(rawSize * uDpr, 16.0, 170.0 * uDpr);
+          } else {
+            // Cubic distribution biases toward ultra-fine stardust grains with rare crisp highlights
+            float grainWeight = aRand.x * aRand.x * aRand.x;
+            float dustRadius = mix(0.82, 2.55, grainWeight);
+            rawSize = (dustRadius + bokeh * 3.4) * (4.9 / safeZ) * baseScale;
+            gl_PointSize = clamp(rawSize * uDpr, 1.0, 14.5 * uDpr);
+          }
+
+          // Energy conservation: defocused bokeh spreads light across its larger disc
+          float dofAtten = 1.0 / (1.0 + bokeh * bokeh * 3.6);
+          // Calm, slow celestial shimmer instead of rapid flicker
+          float twinkle = 0.84 + 0.16 * sin(uTime * (0.28 + aRand.x * 0.48) + aRand.y * 41.0);
+          float edgeFade = smoothstep(4.0, 1.05, length(pos));
+
+          if (uIsMist > 0.5) {
+            vAlpha = (0.013 + 0.019 * clamp(energy, 0.0, 1.0)) * mix(0.62, 1.0, uTheme);
+          } else {
+            // Balanced density so 95k fine particles stack into luminous crisp filaments without blowing out
+            float coreDensity = mix(0.22, 0.78, edgeFade);
+            vAlpha = coreDensity * dofAtten * twinkle * mix(0.55, 0.88, clamp(energy * 0.62, 0.0, 1.0));
+          }
+
+          vEnergy = clamp(energy * 0.76 + edgeFade * 0.34, 0.0, 1.4);
+          vTone = aRand.z;
+          vBokeh = bokeh;
+          vMist = uIsMist;
+        }
+      `;
+
+      const PARTICLE_FS = `
+        precision highp float;
+
+        uniform float uTheme;
+
+        varying float vAlpha;
+        varying float vEnergy;
+        varying float vTone;
+        varying float vBokeh;
+        varying float vMist;
+        varying float vDepthTint;
+
+        void main() {
+          vec2 c = gl_PointCoord - 0.5;
+          float d2 = dot(c, c);
+          if (d2 > 0.25) discard;
+
+          float shape;
+          if (vMist > 0.5) {
+            // Ultra-soft Gaussian volumetric nebula haze
+            shape = exp(-d2 * 14.5);
+          } else {
+            // Optical Airy-disc pinpoint grain in focus -> cinema prime lens bokeh with subtle outer ring out of focus
+            float sharpGrain = exp(-d2 * 34.0) + 0.26 * exp(-d2 * 9.5);
+            float lensRing = 0.68 + 0.32 * smoothstep(0.08, 0.20, d2);
+            float softBokeh = smoothstep(0.25, 0.05, d2) * lensRing;
+            shape = mix(sharpGrain, softBokeh, vBokeh * 0.82);
+          }
+
+          // Midnight Abyss Cinema Palette: deep royal indigo -> electric cobalt -> vivid azure -> ice-white crests
+          vec3 shadowIndigo = vec3(0.032, 0.095, 0.46);
+          vec3 deepCobalt   = vec3(0.062, 0.215, 0.78);
+          vec3 electricBlue = vec3(0.145, 0.485, 1.00);
+          vec3 iceHighlight = vec3(0.720, 0.910, 1.00);
+
+          // Far particles cool into deeper indigo; near lit filaments shine vivid azure/ice
+          float heat = clamp(vEnergy * 0.72 + vTone * 0.28 - vDepthTint * 0.16, 0.0, 1.0);
+          vec3 darkCol = mix(shadowIndigo, deepCobalt, smoothstep(0.05, 0.38, heat));
+          darkCol = mix(darkCol, electricBlue, smoothstep(0.35, 0.74, heat));
+          darkCol = mix(darkCol, iceHighlight, smoothstep(0.74, 1.0, heat) * (1.0 - vMist * 0.75));
+
+          // Daylight Palette: crisp suspended ultramarine & cobalt ink dust over alabaster
+          vec3 inkDeep  = vec3(0.045, 0.14, 0.48);
+          vec3 inkVivid = vec3(0.10, 0.34, 0.86);
+          vec3 inkSoft  = vec3(0.22, 0.52, 0.96);
+          vec3 lightCol = mix(inkDeep, inkVivid, smoothstep(0.15, 0.7, heat));
+          lightCol = mix(lightCol, inkSoft, smoothstep(0.7, 1.0, heat));
+
+          vec3 col = mix(lightCol, darkCol, uTheme);
+          float alpha = shape * vAlpha * mix(0.60, 1.0, uTheme);
+
+          gl_FragColor = vec4(col, clamp(alpha, 0.0, 1.0));
+        }
+      `;
+
+      // Safe Box-Muller Gaussian random helper for organic cloud clustering
+      function randGaussian() {
+        const u = Math.max(1e-7, Math.random());
+        const v = Math.random();
+        return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+      }
+
+      // Compile an individual GLSL vertex or fragment shader with error logging
+      function compileShader(type, source) {
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+          console.error('Shader compile error:', gl.getShaderInfoLog(shader));
+          gl.deleteShader(shader);
+          return null;
+        }
+        return shader;
+      }
+
+      // Link a vertex + fragment shader pair into a WebGL program
+      function createProgram(vsSource, fsSource) {
+        const vs = compileShader(gl.VERTEX_SHADER, vsSource);
+        const fs = compileShader(gl.FRAGMENT_SHADER, fsSource);
+        if (!vs || !fs) return null;
+
+        const prog = gl.createProgram();
+        gl.attachShader(prog, vs);
+        gl.attachShader(prog, fs);
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+          console.error('Program link error:', gl.getProgramInfoLog(prog));
+          gl.deleteProgram(prog);
+          return null;
+        }
+        return prog;
+      }
+
+      // Seed organic filamentary sheets, curled plume ridges & sparse outer stardust
+      function generateNebulaGeometry(count, isMist) {
+        const stride = 7; // vec3 aSeed + vec4 aRand
+        const data = new Float32Array(count * stride);
+
+        // Asymmetric billowing nebula lobes matching the reference silhouette
+        const lobes = [
+          { x: -0.16, y:  0.10, z:  0.04, rx: 0.70, ry: 0.84, rz: 0.58, w: 0.22 },
+          { x: -0.44, y:  0.84, z: -0.18, rx: 0.50, ry: 0.66, rz: 0.44, w: 0.16 },
+          { x:  0.46, y:  0.42, z:  0.22, rx: 0.54, ry: 0.56, rz: 0.48, w: 0.15 },
+          { x:  0.52, y: -0.48, z: -0.10, rx: 0.52, ry: 0.60, rz: 0.44, w: 0.14 },
+          { x: -0.56, y: -0.54, z:  0.22, rx: 0.52, ry: 0.54, rz: 0.42, w: 0.13 },
+          { x:  0.08, y: -0.20, z:  0.40, rx: 0.46, ry: 0.42, rz: 0.42, w: 0.10 },
+          { x:  0.86, y: -0.92, z: -0.24, rx: 0.40, ry: 0.44, rz: 0.36, w: 0.10 }
+        ];
+
+        // Sculpted 3D filament ribbon spines for realistic wispy smoke sheets
+        const ribbons = [
+          { ax: -0.95, ay: -0.85, az:  0.30, bx:  0.65, by:  0.95, bz: -0.25, bend: 0.55 },
+          { ax: -0.35, ay:  1.15, az: -0.20, bx:  0.92, by: -0.98, bz:  0.25, bend: -0.48 },
+          { ax: -0.85, ay:  0.35, az: -0.35, bx:  0.75, by: -0.25, bz:  0.45, bend: 0.42 }
+        ];
+
+        for (let i = 0; i < count; i++) {
+          const idx = i * stride;
+          let x, y, z, turbWeight;
+
+          const pick = Math.random();
+          if (!isMist && pick < 0.14) {
+            // Wide sparse drifting outer cosmic dust specks extending into the void
+            const r = 1.45 + Math.pow(Math.random(), 0.72) * 2.35;
+            const theta = Math.random() * Math.PI * 2;
+            const phi = Math.acos(2 * Math.random() - 1);
+            x = r * Math.sin(phi) * Math.cos(theta) * 1.28;
+            y = r * Math.cos(phi) * 1.06;
+            z = r * Math.sin(phi) * Math.sin(theta) * 0.92;
+            turbWeight = 0.50 + Math.random() * 0.62;
+          } else if (!isMist && pick < 0.50) {
+            // Stratified thin curved filament sheets (creates Houdini-like smoky veil folds)
+            const rib = ribbons[Math.floor(Math.random() * ribbons.length)];
+            const s = Math.random();
+            const curve = Math.sin(s * Math.PI) * rib.bend;
+            const baseX = rib.ax + (rib.bx - rib.ax) * s + curve * 0.55;
+            const baseY = rib.ay + (rib.by - rib.ay) * s + Math.cos(s * Math.PI * 1.5) * 0.28;
+            const baseZ = rib.az + (rib.bz - rib.az) * s + curve * 0.45;
+
+            // Compressed sheet normal gives crisp folded ribbon edges
+            x = baseX + randGaussian() * 0.28;
+            y = baseY + randGaussian() * 0.24;
+            z = baseZ + randGaussian() * 0.11;
+            turbWeight = 0.92 + Math.random() * 0.58;
+          } else {
+            // Organic multi-lobed billowing cloud clusters
+            const rPick = Math.random();
+            let lobe = lobes[0];
+            let acc = 0;
+            for (let l = 0; l < lobes.length; l++) {
+              acc += lobes[l].w;
+              if (rPick <= acc) {
+                lobe = lobes[l];
+                break;
+              }
+            }
+
+            const spread = isMist ? 0.85 : 0.74;
+            x = lobe.x + randGaussian() * lobe.rx * spread;
+            y = lobe.y + randGaussian() * lobe.ry * spread;
+            z = lobe.z + randGaussian() * lobe.rz * spread;
+            turbWeight = 0.80 + Math.random() * 0.64;
+          }
+
+          data[idx + 0] = x;
+          data[idx + 1] = y;
+          data[idx + 2] = z;
+          data[idx + 3] = Math.random();            // aRand.x: size
+          data[idx + 4] = Math.random();            // aRand.y: phase
+          data[idx + 5] = Math.random();            // aRand.z: color tone
+          data[idx + 6] = turbWeight;               // aRand.w: turbulence weight
+        }
+
+        return data;
+      }
+
+      function initWebGL() {
+        if (!canvas) return false;
+        try {
+          gl = canvas.getContext('webgl', {
+            alpha: false,
+            antialias: false,
+            depth: false,
+            powerPreference: 'high-performance'
+          }) || canvas.getContext('experimental-webgl');
+
+          if (!gl) return false;
+
+          bgProgram = createProgram(BG_VS, BG_FS);
+          particleProgram = createProgram(PARTICLE_VS, PARTICLE_FS);
+          if (!bgProgram || !particleProgram) return false;
+
+          // Cache backdrop uniform & attribute locations
+          bgLoc = {
+            aPos: gl.getAttribLocation(bgProgram, 'aPos'),
+            uResolution: gl.getUniformLocation(bgProgram, 'uResolution'),
+            uTime: gl.getUniformLocation(bgProgram, 'uTime'),
+            uTheme: gl.getUniformLocation(bgProgram, 'uTheme')
+          };
+
+          // Cache particle uniform & attribute locations
+          ptLoc = {
+            aSeed: gl.getAttribLocation(particleProgram, 'aSeed'),
+            aRand: gl.getAttribLocation(particleProgram, 'aRand'),
+            uResolution: gl.getUniformLocation(particleProgram, 'uResolution'),
+            uTime: gl.getUniformLocation(particleProgram, 'uTime'),
+            uCamAngles: gl.getUniformLocation(particleProgram, 'uCamAngles'),
+            uPointer: gl.getUniformLocation(particleProgram, 'uPointer'),
+            uPointerActive: gl.getUniformLocation(particleProgram, 'uPointerActive'),
+            uDpr: gl.getUniformLocation(particleProgram, 'uDpr'),
+            uTheme: gl.getUniformLocation(particleProgram, 'uTheme'),
+            uIsMist: gl.getUniformLocation(particleProgram, 'uIsMist')
+          };
+
+          // Fullscreen quad for Pass 1 atmospheric sky
+          quadBuffer = gl.createBuffer();
+          gl.bindBuffer(gl.ARRAY_BUFFER, quadBuffer);
+          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+            -1, -1,  1, -1, -1,  1,
+            -1,  1,  1, -1,  1,  1
+          ]), gl.STATIC_DRAW);
+
+          // Ultra-high-density particle count for cinema-grade smoky filaments
+          const isMobile = window.innerWidth < 768 || /Mobi|Android/i.test(navigator.userAgent);
+          dustCount = isMobile ? 42000 : 95000;
+          mistCount = isMobile ? 150 : 260;
+
+          const dustData = generateNebulaGeometry(dustCount, false);
+          dustBuffer = gl.createBuffer();
+          gl.bindBuffer(gl.ARRAY_BUFFER, dustBuffer);
+          gl.bufferData(gl.ARRAY_BUFFER, dustData, gl.STATIC_DRAW);
+
+          const mistData = generateNebulaGeometry(mistCount, true);
+          mistBuffer = gl.createBuffer();
+          gl.bindBuffer(gl.ARRAY_BUFFER, mistBuffer);
+          gl.bufferData(gl.ARRAY_BUFFER, mistData, gl.STATIC_DRAW);
+
+          gl.disable(gl.DEPTH_TEST);
+          return true;
+        } catch (err) {
+          console.error('WebGL initialization failed:', err);
+          return false;
+        }
+      }
+
+      function resizeCanvas() {
+        if (!canvas || !gl) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.0);
+        const width = Math.max(1, Math.floor(window.innerWidth * dpr));
+        const height = Math.max(1, Math.floor(window.innerHeight * dpr));
+        if (canvas.width !== width || canvas.height !== height) {
+          canvas.width = width;
+          canvas.height = height;
+          gl.viewport(0, 0, width, height);
+        }
+      }
+
+      function drawParticleLayer(buffer, count, isMist) {
+        gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+        const strideBytes = 7 * 4;
+
+        gl.enableVertexAttribArray(ptLoc.aSeed);
+        gl.vertexAttribPointer(ptLoc.aSeed, 3, gl.FLOAT, false, strideBytes, 0);
+
+        gl.enableVertexAttribArray(ptLoc.aRand);
+        gl.vertexAttribPointer(ptLoc.aRand, 4, gl.FLOAT, false, strideBytes, 3 * 4);
+
+        gl.uniform1f(ptLoc.uIsMist, isMist ? 1.0 : 0.0);
+        gl.drawArrays(gl.POINTS, 0, count);
+
+        gl.disableVertexAttribArray(ptLoc.aSeed);
+        gl.disableVertexAttribArray(ptLoc.aRand);
+      }
+
+      function renderFrame(now) {
+        if (!gl || !bgProgram || !particleProgram) return;
+
+        const elapsed = (now - startTime) * 0.001;
+        const animTime = prefersReducedMotion ? 1.8 : elapsed;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.0);
+
+        // Ultra-slow, meditative orbital camera drift when idle
+        if (!cam.dragging && !prefersReducedMotion) {
+          cam.targetYaw += 0.00011;
+        }
+
+        // Heavy cinema-camera damping for buttery slow-motion inertia
+        cam.smoothPointerX += (cam.pointerX - cam.smoothPointerX) * 0.042;
+        cam.smoothPointerY += (cam.pointerY - cam.smoothPointerY) * 0.042;
+        cam.pointerActive += (cam.targetPointerActive - cam.pointerActive) * 0.038;
+
+        const desiredYaw = cam.targetYaw + cam.smoothPointerX * 0.14;
+        const desiredPitch = Math.max(-0.9, Math.min(0.9, cam.targetPitch - cam.smoothPointerY * 0.10));
+
+        cam.yaw += (desiredYaw - cam.yaw) * 0.04;
+        cam.pitch += (desiredPitch - cam.pitch) * 0.04;
+
+        // Smooth Midnight Abyss <-> Daylight theme transition
+        currentThemeMix += (targetThemeMix - currentThemeMix) * 0.065;
+
+        // --- PASS 1: Banding-free radial atmospheric sky ---
+        gl.disable(gl.BLEND);
+        gl.useProgram(bgProgram);
+        gl.bindBuffer(gl.ARRAY_BUFFER, quadBuffer);
+        gl.enableVertexAttribArray(bgLoc.aPos);
+        gl.vertexAttribPointer(bgLoc.aPos, 2, gl.FLOAT, false, 0, 0);
+        gl.uniform2f(bgLoc.uResolution, canvas.width, canvas.height);
+        gl.uniform1f(bgLoc.uTime, animTime);
+        gl.uniform1f(bgLoc.uTheme, currentThemeMix);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+        gl.disableVertexAttribArray(bgLoc.aPos);
+
+        // --- PASS 2 & 3: Volumetric mist + 95k micro-dust nebula ---
+        gl.enable(gl.BLEND);
+        if (currentThemeMix > 0.5) {
+          // Additive luminous scatter in Midnight Abyss
+          gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+        } else {
+          // Crisp suspended cobalt ink over Daylight alabaster
+          gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+        }
+
+        gl.useProgram(particleProgram);
+        gl.uniform2f(ptLoc.uResolution, canvas.width, canvas.height);
+        gl.uniform1f(ptLoc.uTime, animTime);
+        gl.uniform2f(ptLoc.uCamAngles, cam.yaw, cam.pitch);
+        gl.uniform2f(ptLoc.uPointer, cam.smoothPointerX, cam.smoothPointerY);
+        gl.uniform1f(ptLoc.uPointerActive, cam.pointerActive);
+        gl.uniform1f(ptLoc.uDpr, dpr);
+        gl.uniform1f(ptLoc.uTheme, currentThemeMix);
+
+        drawParticleLayer(mistBuffer, mistCount, true);
+        drawParticleLayer(dustBuffer, dustCount, false);
+
+        animFrameId = requestAnimationFrame(renderFrame);
+      }
+
+      /* ========================================================================
+         6. INTERACTIVE POINTER WAKE & DRAG-TO-ORBIT CAMERA CONTROLS
+         ======================================================================== */
+      function updatePointerCoords(clientX, clientY) {
+        const w = Math.max(window.innerWidth, 1);
+        const h = Math.max(window.innerHeight, 1);
+        cam.pointerX = (clientX / w) * 2.0 - 1.0;
+        cam.pointerY = 1.0 - (clientY / h) * 2.0;
+        cam.targetPointerActive = 1.0;
+      }
+
+      window.addEventListener('mousemove', (e) => {
+        updatePointerCoords(e.clientX, e.clientY);
+        if (cam.dragging) {
+          const dx = e.clientX - cam.lastX;
+          const dy = e.clientY - cam.lastY;
+          cam.lastX = e.clientX;
+          cam.lastY = e.clientY;
+          cam.targetYaw += dx * 0.0042;
+          cam.targetPitch = Math.max(-0.85, Math.min(0.85, cam.targetPitch + dy * 0.0035));
+        }
+      });
+
+      window.addEventListener('mouseleave', () => {
+        cam.dragging = false;
+        cam.targetPointerActive = 0.0;
+      });
+
+      if (canvas) {
+        canvas.addEventListener('mousedown', (e) => {
+          cam.dragging = true;
+          cam.lastX = e.clientX;
+          cam.lastY = e.clientY;
+        });
+
+        window.addEventListener('mouseup', () => {
+          cam.dragging = false;
+        });
+
+        canvas.addEventListener('touchstart', (e) => {
+          if (e.touches.length === 1) {
+            const touch = e.touches[0];
+            cam.dragging = true;
+            cam.lastX = touch.clientX;
+            cam.lastY = touch.clientY;
+            updatePointerCoords(touch.clientX, touch.clientY);
+          }
+        }, { passive: true });
+
+        canvas.addEventListener('touchmove', (e) => {
+          if (e.touches.length === 1) {
+            const touch = e.touches[0];
+            updatePointerCoords(touch.clientX, touch.clientY);
+            if (cam.dragging) {
+              const dx = touch.clientX - cam.lastX;
+              const dy = touch.clientY - cam.lastY;
+              cam.lastX = touch.clientX;
+              cam.lastY = touch.clientY;
+              cam.targetYaw += dx * 0.005;
+              cam.targetPitch = Math.max(-0.85, Math.min(0.85, cam.targetPitch + dy * 0.004));
+            }
+          }
+        }, { passive: true });
+
+        canvas.addEventListener('touchend', () => {
+          cam.dragging = false;
+          cam.targetPointerActive = 0.0;
+        }, { passive: true });
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+
+      /* ========================================================================
+         7. BOOTSTRAP APPLICATION ON WINDOW LOAD
+         ======================================================================== */
+      function startApp() {
+        hydrateProfile();
+        if (initWebGL()) {
+          resizeCanvas();
+          startTime = performance.now();
+          if (animFrameId) cancelAnimationFrame(animFrameId);
+          animFrameId = requestAnimationFrame(renderFrame);
+        }
+      }
+
+      if (document.readyState === 'complete') {
+        startApp();
+      } else {
+        window.onload = startApp;
+      }
+    })();
+  </script>
+</body>
+</html>
